@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: imagehunt-v10
+    runtime: python
+    plan: free
+    buildCommand: "python -c \"import zipfile; z=zipfile.ZipFile('IMAGEHUNT_Web_v10.zip'); z.extractall('.')\" && pip install -r IMAGEHUNT_Web_v10/backend/requirements.txt"
+    startCommand: "cd IMAGEHUNT_Web_v10/backend && uvicorn main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /api/health
